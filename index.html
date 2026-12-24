@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Feliz Navidad, Eunice</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(
+                circle at top,
+                #18365c,
+                #081321 70%
+            );
+            color: white;
+            font-family: Georgia, serif;
+        }
+
+        h1 {
+            color: #ffe4a3;
+            text-align: center;
+            text-shadow: 0 0 15px gold;
+        }
+
+        .subtitulo {
+            margin-bottom: 40px;
+        }
+
+        /* Luces navideñas */
+        .luces {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px;
+        }
+
+        .luz {
+            width: 13px;
+            height: 23px;
+            border-radius: 50%;
+            animation: parpadear 1.5s infinite alternate;
+        }
+
+        @keyframes parpadear {
+            from {
+                opacity: 0.4;
+            }
+
+            to {
+                opacity: 1;
+                box-shadow: 0 0 20px currentColor;
+            }
+        }
+
+        /* Sobre */
+        .sobre {
+            position: relative;
+            width: 300px;
+            height: 190px;
+            background: #b91c35;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 0 30px #ff476a88;
+            transition: transform 0.4s;
+            z-index: 2;
+        }
+
+        .sobre:hover {
+            transform: scale(1.08);
+        }
+
+        .sobre::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 100px solid #df3651;
+        }
+
+        .sello {
+            position: absolute;
+            z-index: 3;
+            font-size: 50px;
+        }
+
+        /* Carta */
+        .carta {
+            display: none;
+            width: min(90%, 450px);
+            max-height: 70vh;
+            overflow-y: auto;
+            padding: 30px;
+            background: #fff8e7;
+            color: #57202a;
+            border: 4px solid #c53042;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 0 40px #ffffff55;
+            animation: aparecer 1s ease;
+            z-index: 5;
+        }
+
+        .carta h2 {
+            color: #a51d38;
+        }
+
+        .carta p {
+            line-height: 1.7;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #b91c35;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        /* Nieve */
+        .nieve {
+            position: fixed;
+            top: -20px;
+            color: white;
+            pointer-events: none;
+            animation: nevar linear forwards;
+        }
+
+        @keyframes nevar {
+            to {
+                transform: translateY(105vh);
+            }
+        }
+
+        /* Corazones */
+        .corazon {
+            position: fixed;
+            top: -40px;
+            pointer-events: none;
+            animation: caer linear forwards;
+            z-index: 10;
+        }
+
+        @keyframes caer {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0.7;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="luces" id="luces"></div>
+
+    <h1>Feliz Navidad, Eunice</h1>
+    <p class="subtitulo">Tengo una pequeña sorpresa para ti...</p>
+
+    <div class="sobre" id="sobre" onclick="abrirCarta()">
+        <div class="sello">❤️</div>
+    </div>
+
+    <div class="carta" id="carta">
+
+        <h2>Para Eunice ❤️</h2>
+
+        <p>
+            En esta Navidad quiero agradecerte por haber llegado
+            a mi vida y por cada momento bonito que hemos compartido. Aunque solo han sido unos meses, para mi ya es mucho tiempo.
+        </p>
+
+        <p>
+            Me encanta hablar contigo, escuchar tus historias y
+            descubrir poco a poco todo lo que te hace ser tú.
+        </p>
+
+        <p>
+            Entre tantas luces y estrellas de esta Navidad,
+            tú eres una de las más bonitas que he encontrado.
+        </p>
+
+        <p>
+            No sé todo lo que nos espera en el futuro,
+            pero me gustaría seguir conociéndote y creando
+            recuerdos contigo, sin prisas y con mucho cariño.
+        </p>
+
+        <p>
+            Espero que esta Navidad esté llena de felicidad,
+            tranquilidad y momentos que te hagan sonreír.
+        </p>
+
+        <p>
+            Feliz Navidad, Eunice.<br>
+            Te quiero muchísimo. ❤️
+        </p>
+
+        <p><b>Con cariño,<br>De alguien que piensa mucho en ti.</b></p>
+
+        <button onclick="lluviaDeAmor()">
+            Presióname ❤️
+        </button>
+<br><br>
+
+<button onclick="mostrarSorpresa()">
+    Tengo algo más que decirte... ❤️
+</button>
+
+<div id="sorpresa" style="display: none; margin-top: 25px;">
+
+    <h2 style="color: #c53042;">
+        Feliz Navidad, Eunice ❤️
+    </h2>
+
+    <p style="font-size: 19px;">
+        De todos los regalos que podría recibir esta Navidad,
+        conocerte ha sido uno de los más bonitos.
+Gracias por quererme tal como soy, y por darme cuenta de que no necesito cambiar como soy solo para que alguien me quiera.
+    </p>
+
+    <p style="font-size: 22px;">
+        Gracias por existir y por regalarme tantas sonrisas.
+    </p>
+
+    <p style="font-size: 24px;">
+        Te quiero muchísimo ❤️
+    </p>
+
+    <p>— De Iker </p>
+
+</div>
+    </div>
+
+    <script>
+
+        // Crear luces de Navidad
+        const colores = [
+            "#ff3355",
+            "#ffe066",
+            "#35ff91",
+            "#55aaff",
+            "#ff66ff"
+        ];
+
+        for (let i = 0; i < 25; i++) {
+            let luz = document.createElement("div");
+
+            luz.className = "luz";
+            luz.style.background = colores[i % colores.length];
+            luz.style.color = colores[i % colores.length];
+            luz.style.animationDelay =
+                Math.random() * 2 + "s";
+
+            document.getElementById("luces").appendChild(luz);
+        }
+
+        // Abrir carta
+        function abrirCarta() {
+            document.getElementById("sobre").style.display = "none";
+            document.getElementById("carta").style.display = "block";
+
+            lluviaDeAmor();
+        }
+
+        // Crear nieve continuamente
+        setInterval(() => {
+            let copo = document.createElement("div");
+
+            copo.className = "nieve";
+            copo.innerHTML = "❄";
+            copo.style.left = Math.random() * 100 + "vw";
+            copo.style.fontSize =
+                Math.random() * 15 + 10 + "px";
+            copo.style.animationDuration =
+                Math.random() * 5 + 5 + "s";
+
+            document.body.appendChild(copo);
+
+            setTimeout(() => copo.remove(), 10000);
+
+        }, 200);
+
+        // Lluvia de corazones
+        function lluviaDeAmor() {
+
+            const simbolos = ["❤️", "💗", "💕", "💖", "✨"];
+
+            for (let i = 0; i < 100; i++) {
+
+                setTimeout(() => {
+
+                    let corazon =
+                        document.createElement("div");
+
+                    corazon.className = "corazon";
+                    corazon.innerHTML =
+                        simbolos[
+                            Math.floor(
+                                Math.random() * simbolos.length
+                            )
+                        ];
+
+                    corazon.style.left =
+                        Math.random() * 100 + "vw";
+
+                    corazon.style.fontSize =
+                        Math.random() * 25 + 15 + "px";
+
+                    corazon.style.animationDuration =
+                        Math.random() * 3 + 2 + "s";
+
+                    document.body.appendChild(corazon);
+
+                    setTimeout(() => corazon.remove(), 5000);
+
+                }, i * 40);
+            }
+        }
+function mostrarSorpresa() {
+
+    let sorpresa = document.getElementById("sorpresa");
+
+    sorpresa.style.display = "block";
+    sorpresa.style.animation = "aparecer 1.5s ease";
+
+    lluviaDeAmor();
+
+    sorpresa.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+    </script>
+
+</body>
+</html>
